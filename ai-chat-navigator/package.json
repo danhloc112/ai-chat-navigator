@@ -1,0 +1,28 @@
+{
+    "name": "ai-chat-navigator",
+    "version": "1.0.0",
+    "description": "Build script to minify JS/CSS and package Chrome extension for AI Chat Navigator.",
+    "main": "build.js",
+    "type": "module",
+    "scripts": {
+        "build": "node build.js",
+        "clean": "rimraf ai-chat-navigator"
+    },
+    "keywords": [
+        "chrome-extension",
+        "build",
+        "minify",
+        "uglify",
+        "ai-chat-navigator"
+    ],
+    "author": "Your Name",
+    "license": "MIT",
+    "dependencies": {
+        "clean-css": "^5.3.3",
+        "fs-extra": "^11.2.0",
+        "uglify-js": "^3.17.4"
+    },
+    "devDependencies": {
+        "rimraf": "^5.0.5"
+    }
+}

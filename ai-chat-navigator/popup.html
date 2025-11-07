@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat Navigator Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 400px;
+      font-family: 'Lexend', sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+    }
+
+    .container {
+      background: white;
+      border-radius: 0;
+      max-height: 600px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header {
+      background: #2563eb;
+      color: white;
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      letter-spacing: -0.5px;
+    }
+
+    .header p {
+      font-size: 13px;
+      opacity: 0.9;
+      font-weight: 300;
+    }
+
+    .mode-selector {
+      padding: 20px;
+      background: #f1f5f9;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .mode-selector label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: 500;
+      font-size: 13px;
+      color: #475569;
+    }
+
+    .mode-options {
+      display: flex;
+      gap: 10px;
+    }
+
+    .mode-option {
+      flex: 1;
+      padding: 12px 12px;
+      background: white;
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 500;
+      color: #64748b;
+    }
+
+    .mode-option:hover {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+
+    .mode-option.active {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: white;
+    }
+
+    .content-wrapper {
+      flex: 1;
+      overflow-y: auto;
+      max-height: 420px;
+    }
+
+    .tab-content {
+      padding: 20px;
+    }
+
+    .setting-group {
+      margin-bottom: 20px;
+    }
+
+    .setting-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      font-size: 13px;
+      color: #334155;
+    }
+
+    .setting-group input[type="number"],
+    .setting-group input[type="color"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: 'Lexend', sans-serif;
+      transition: all 0.2s;
+      background: white;
+    }
+
+    .setting-group input:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .color-input-wrapper {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .color-input-wrapper input[type="color"] {
+      width: 50px;
+      height: 42px;
+      padding: 4px;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+
+    .color-input-wrapper input[type="number"] {
+      flex: 1;
+    }
+
+    .preview {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 24px;
+      margin: 20px 0;
+      text-align: center;
+    }
+
+    .preview-label {
+      font-size: 12px;
+      color: #64748b;
+      margin-bottom: 16px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .preview-buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .preview-button {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      transition: transform 0.2s;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .preview-button:hover {
+      transform: scale(1.05);
+    }
+
+    .save-button {
+      width: 100%;
+      padding: 13px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Lexend', sans-serif;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+    }
+
+    .save-button:hover {
+      background: #1d4ed8;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .save-button:active {
+      transform: translateY(0);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 16px;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .footer a {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+
+    .footer a:hover {
+      color: #1d4ed8;
+    }
+
+    .success-message {
+      display: none;
+      background: #10b981;
+      color: white;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .success-message.show {
+      display: block;
+      animation: slideDown 0.3s ease;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .timeline-preview {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 10px;
+    }
+
+    .preview-track {
+      position: relative;
+      height: 200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .preview-line {
+      width: 3px;
+      height: 100%;
+      background: #cbd5e1;
+      border-radius: 10px;
+    }
+
+    .preview-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #2563eb;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      cursor: pointer;
+      transition: transform 0.2s;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
+    }
+
+    .preview-dot:hover {
+      transform: translateX(-50%) scale(1.3);
+    }
+
+    .disabled-overlay {
+      display: none;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(248, 250, 252, 0.8);
+      z-index: 10;
+      backdrop-filter: blur(2px);
+    }
+
+    .tab-content.disabled {
+      position: relative;
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    /* Custom scrollbar */
+    .content-wrapper::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .content-wrapper::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+
+    .content-wrapper::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+
+    .content-wrapper::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    .info-text {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 4px;
+      font-weight: 400;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>⚡AI Chat Navigator</h1>
+      <p>Navigate messages easily</p>
+    </div>
+
+    <div class="mode-selector">
+      <label>Display Mode:</label>
+      <div class="mode-options">
+        <div class="mode-option active" data-mode="buttons">
+          🎯 Navigation Buttons
+        </div>
+        <div class="mode-option" data-mode="timeline">
+          📍 Timeline
+        </div>
+      </div>
+    </div>
+
+    <div class="content-wrapper">
+      <div id="buttons-tab" class="tab-content">
+        <div class="success-message" id="buttons-success">✓ Settings saved!</div>
+        
+        <div class="setting-group">
+          <label>Distance from right edge (px):</label>
+          <input type="number" id="btn-right" min="0" max="500" value="20">
+          <div class="info-text">Adjust horizontal position of buttons</div>
+        </div>
+
+        <div class="setting-group">
+          <label>Position from bottom (%):</label>
+          <input type="number" id="btn-bottom" min="0" max="100" value="50">
+          <div class="info-text">0% = bottom, 100% = top</div>
+        </div>
+
+        <div class="setting-group">
+          <label>Button size (px):</label>
+          <input type="number" id="btn-size" min="30" max="80" value="44">
+        </div>
+
+        <div class="setting-group">
+          <label>Opacity (0-100):</label>
+          <input type="number" id="btn-opacity" min="0" max="100" value="90">
+        </div>
+
+        <div class="setting-group">
+          <label>Button background color:</label>
+          <div class="color-input-wrapper">
+            <input type="color" id="btn-bg-color" value="#2563eb">
+            <input type="number" id="btn-bg-opacity" min="0" max="100" value="95" placeholder="Opacity (%)">
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <label>Icon color:</label>
+          <div class="color-input-wrapper">
+            <input type="color" id="btn-icon-color" value="#ffffff">
+            <input type="number" id="btn-icon-opacity" min="0" max="100" value="100" placeholder="Opacity (%)">
+          </div>
+        </div>
+
+        <div class="preview">
+          <div class="preview-label">Preview</div>
+          <div class="preview-buttons" id="buttons-preview"></div>
+        </div>
+
+        <button class="save-button" id="save-buttons">Save Settings</button>
+      </div>
+
+      <div id="timeline-tab" class="tab-content" style="display: none;">
+        <div class="success-message" id="timeline-success">✓ Settings saved!</div>
+        
+        <div class="setting-group">
+          <label>Distance from right edge (px):</label>
+          <input type="number" id="tl-right" min="0" max="200" value="40">
+          <div class="info-text">Adjust horizontal position of timeline</div>
+        </div>
+
+        <div class="setting-group">
+          <label>Timeline height (%):</label>
+          <input type="number" id="tl-height" min="20" max="90" value="60">
+          <div class="info-text">Percentage of screen height</div>
+        </div>
+
+        <div class="setting-group">
+          <label>Track width (px):</label>
+          <input type="number" id="tl-track-width" min="1" max="10" value="3">
+        </div>
+
+        <div class="setting-group">
+          <label>Dot size (px):</label>
+          <input type="number" id="tl-dot-size" min="6" max="20" value="12">
+        </div>
+
+        <div class="setting-group">
+          <label>Track color:</label>
+          <div class="color-input-wrapper">
+            <input type="color" id="tl-track-color" value="#cbd5e1">
+            <input type="number" id="tl-track-opacity" min="0" max="100" value="60" placeholder="Opacity (%)">
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <label>Dot color:</label>
+          <div class="color-input-wrapper">
+            <input type="color" id="tl-dot-color" value="#2563eb">
+            <input type="number" id="tl-dot-opacity" min="0" max="100" value="90" placeholder="Opacity (%)">
+          </div>
+        </div>
+
+        <div class="preview">
+          <div class="preview-label">Preview</div>
+          <div class="timeline-preview" id="timeline-preview"></div>
+        </div>
+        <button class="save-button" id="save-timeline">Save Settings</button>
+        
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>Like this extension?
+      <a href="https://buymeacoffee.com/trandanhloc" target="_blank">
+        ☕ Buy me a coffee
+      </a></p>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
